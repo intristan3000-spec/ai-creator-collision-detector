@@ -1,32 +1,46 @@
 # AI 创作撞题检测器
 
-AI Creator Collision Detector 是面向视频创作者的 Codex 技能。开拍前给它一句选题，它会查找已经公开的相近作品，用原作链接、具体撞点和公开播放量，帮你判断这个角度还有多少发挥空间。
+**有人做过这个选题，我还值得拍吗？** 给 Codex 一个标题或一句创意，拿回一份可以点开原作核对的四栏短报。默认中文优先，英文单列。
 
-## 安装
+> **真实案例 · 海鸟录到了船声，地图上却找不到船。**
+>
+> 两部中文作品已经讲过「录音＋GPS＋船舶轨迹」这个悬念。核查时，一部在 [B 站有 6 次播放](https://www.bilibili.com/video/BV1nkkzzKEgw/)，另一部在 [YouTube 有 2,279 次播放](https://www.youtube.com/watch?v=x8UhxEJCQvM)。创作者可以保留选题，先对照两部作品的讲法。抖音和小红书当时有登录限制，中文市场的竞品规模仍待核实。以上播放数为 2026-12-06 快照。
 
-把下面这句话发给 Codex：
+[![播放演示：从一句海鸟选题，到打开原作核对证据](media/seabird-cover.jpg)](https://github.com/intristan3000-spec/ai-creator-collision-detector/releases/download/v0.1.0/seabird-demo.mp4)
 
-> 请用 skill-installer 安装 https://github.com/intristan3000-spec/ai-creator-collision-detector/tree/main/skills/ai-creator-collision-detector 里的技能。
+[看短演示](https://github.com/intristan3000-spec/ai-creator-collision-detector/releases/download/v0.1.0/seabird-demo.mp4) · [读完整四栏短报](examples/seabirds.md) · [下载粉丝版 ZIP](https://github.com/intristan3000-spec/ai-creator-collision-detector/releases/latest/download/ai-creator-collision-detector.zip)
 
-也可以[下载粉丝版 ZIP](dist/ai-creator-collision-detector.zip?raw=true)，解压后把整个 `ai-creator-collision-detector` 文件夹交给 Codex，请它安装为个人技能。
+## 安装后，试自己的第一题
 
-## 第一次使用
+复制整句给 Codex：
 
-在 Codex 里输入：
+```text
+请用 skill-installer 安装 https://github.com/intristan3000-spec/ai-creator-collision-detector/tree/main/skills/ai-creator-collision-detector 里的技能。
+```
 
-> 用 $ai-creator-collision-detector 查一下「火箭发射全过程科普」。我的主要观众是中文用户，也想知道英文有没有人做过。
+也可[下载仓库内的 ZIP](dist/ai-creator-collision-detector.zip?raw=true)，解压后把技能文件夹交给 Codex 安装。安装无需登录视频平台。查询时默认尝试 B 站、抖音、小红书和 YouTube；平台要求登录时，可在自己授权的浏览器里登录。密码与 Cookie 不需要交给 AI。某个平台受限也能先看其余结果，报告会注明缺口。
 
-默认尝试 B 站、抖音、小红书和 YouTube。你也可以指定平台和受众。仅有标题时先比较选题；提供实验方案、脚本或分镜后，可以进一步比较拍法。遇到登录限制或播放数据不可见时，报告会注明实际查到的范围。
+```text
+用 $ai-creator-collision-detector 查「海鸟录到了船声，地图上却找不到船」。先给我看最值得对照的原作。
+```
 
-## 你会看到什么
+一句创意可查选题，有脚本或实验方案可进一步查拍法。普通标题会查全文，也会拆出核心信息换词查；未发布脚本、独创钩子默认用公开线索和中性改写外搜。短报固定四栏：一句话结论、最接近的作品、创作空间、撞题评级。另见[火箭科普案例](examples/rocket-launch.md)。
 
-| 短报栏目 | 能回答的问题 |
-| --- | --- |
-| ① 一句话结论 | 我最容易和别人撞在哪里？ |
-| ② 最接近的作品 | 先看哪条原作，哪段内容重合，当时有多少播放？ |
-| ③ 创作空间 | 哪个具体差异可以保留，或最值得再查什么？ |
-| ④ 撞题评级 | 中文、英文各自的重合程度如何？我的目标市场已有强力竞品吗？ |
+## 开拍前，再查一次
 
-例如，中文主要平台已充分核查，只有一条直接同题作品，核查时才 6 次播放。短报可以同时给出 **「中文高重合（选题）」和「暂无强力竞品」**。如果这部作品的播放量不可见，竞品情况就标为「待核实」。这里的数字用于演示判断方式。
+把上次的短报粘回 Codex，可以换一个新会话。
 
-[查看「火箭发射全过程科普」短报示例](examples/rocket-launch.md)
+```text
+用 $ai-creator-collision-detector 做开拍前复查。以下是上次短报……请查到今天，告诉我新增了谁、评级有没有变、我现在最该看哪条。
+```
+
+复查会区分期间新发布、这次才找到的旧作和同片跨发，并标明哪些播放数更新了、哪些仍是历史读数。
+
+## 试用与反馈
+
+正在招募 **5–10 位视频创作者**试用：拿一个你本来就想拍的题，看看能否独立找到原作并作出拍摄决定。[参加首次试用](docs/creator-trial.md)
+
+- [漏掉了一条同题作品](https://github.com/intristan3000-spec/ai-creator-collision-detector/issues/new?template=missed.yml)
+- [这条作品其实不算撞题](https://github.com/intristan3000-spec/ai-creator-collision-detector/issues/new?template=overlap.yml)
+
+[本版实测记录](evals/results-v0.1.0.md) · [公开测试题与评分方法](evals/) · [版本发布记录](https://github.com/intristan3000-spec/ai-creator-collision-detector/releases) · [MIT 许可证](LICENSE)

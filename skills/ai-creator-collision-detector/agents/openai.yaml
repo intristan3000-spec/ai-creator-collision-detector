@@ -1,4 +1,4 @@
 interface:
   display_name: "AI 创作撞题检测器"
-  short_description: "跨平台查找同题原作，用四栏短报呈现重合点、公开播放量与竞品判断"
+  short_description: "跨平台查找同题原作，开拍前复查新增作品、公开播放量与竞品变化"
   default_prompt: "用 $ai-creator-collision-detector 查这个选题，给我一份四栏撞题短报。"

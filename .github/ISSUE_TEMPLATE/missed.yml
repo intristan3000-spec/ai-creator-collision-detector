@@ -1,0 +1,17 @@
+name: 漏掉了一条同题作品
+description: 给出一个公开原作，帮助改进下次搜索。
+title: "[漏检] "
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 公开作品链接
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 它回答了哪个相同的问题？
+      description: 一句话即可，只写适合公开的信息。有关键时间点也可附上。
+    validations:
+      required: true

@@ -1,0 +1,34 @@
+name: Publish skill release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version tag, for example v0.1.0
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check version, package and demo
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          python3 tools/package_skill.py --check
+          test -s media/seabird-demo.mp4
+      - name: Attach files to the release draft and publish
+        run: |
+          set -euo pipefail
+          # Maintainers prepare the title and notes in GitHub before running this job.
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          gh release edit "$TAG" --target "$GITHUB_SHA"
+          gh release upload "$TAG" dist/ai-creator-collision-detector.zip media/seabird-demo.mp4 --clobber
+          gh release edit "$TAG" --draft=false --latest

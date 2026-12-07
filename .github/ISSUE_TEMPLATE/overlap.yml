@@ -1,0 +1,17 @@
+name: 这条作品其实不算撞题
+description: 指出原作与报告结论有出入的地方。
+title: "[误判] "
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 被列作同题的公开原作链接
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: 观众得到的答案或关键步骤哪里不同？
+      description: 一句话或一个视频时间点就够了。无需贴未发布的脚本。
+    validations:
+      required: true

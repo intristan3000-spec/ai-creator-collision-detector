@@ -1,0 +1,34 @@
+name: 首次试用反馈
+description: 帮助我们找到从安装到拍摄决定之间最费劲的一步。
+title: "[试用] "
+body:
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: 这次独立做到了哪一步？
+      options:
+        - 已点开有效原作并作出保留、调整或补查的决定
+        - 拿到了短报，但原作或证据帮不上忙
+        - 拿到了短报，本轮没有可核实的直接同题
+        - 安装成功，但查询未完成
+        - 安装时遇到问题
+    validations:
+      required: true
+  - type: input
+    id: minutes
+    attributes:
+      label: 大约花了多少分钟？
+      description: 从开始安装到完成或停下。
+  - type: textarea
+    id: observation
+    attributes:
+      label: 哪条证据帮到了你，或哪一步最费劲？
+      description: 请只写适合公开的内容，无需提供选题、账号或脚本。
+  - type: dropdown
+    id: second
+    attributes:
+      label: 又用自己的第二个选题查过吗？
+      options:
+        - 已实际查过第二个题
+        - 还没查，愿意再试
+        - 暂时没有计划
